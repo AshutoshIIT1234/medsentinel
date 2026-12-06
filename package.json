@@ -1,0 +1,16 @@
+{
+  "name": "medsentinel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered medicine supply intelligence: stockout prediction, expiry risk, redistribution and procurement planning on simulated data.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}

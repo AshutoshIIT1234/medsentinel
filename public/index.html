@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Predicts medicine stockouts, flags stock that will expire unused, and proposes transfers and purchases across a network of healthcare facilities. Simulated data.">
+  <meta name="color-scheme" content="light dark">
+  <title>MedSentinel — Medicine Supply Intelligence</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to main content</a>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="var(--accent)"/><path d="M12 6.5v11M6.5 12h11" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div>
+        <h1>MedSentinel</h1>
+        <p>Medicine supply intelligence for a six-facility network</p>
+      </div>
+    </div>
+    <div class="topmeta">
+      <span class="tag">Simulated data</span>
+      <span id="asof"></span>
+      <button class="btn ghost" data-action="reset" title="Clear approvals and scenario settings">Reset demo</button>
+    </div>
+  </header>
+
+  <section class="scenario" aria-label="What-if scenario">
+    <strong>What-if</strong>
+    <label>Demand surge <input type="range" id="surge" min="0" max="100" step="5" value="0" aria-describedby="scenarioHint"><output id="surgeOut">0%</output></label>
+    <label>Supplier delay <input type="range" id="delay" min="0" max="21" step="1" value="0" aria-describedby="scenarioHint"><output id="delayOut">0 days</output></label>
+    <span class="hint" id="scenarioHint">Every tab recalculates against this scenario.</span>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Dashboard sections" id="tabs"></div>
+  <main id="view" role="tabpanel" tabindex="-1"></main>
+  <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+
+  <footer class="foot">Decision support only. Transfer and purchase proposals require approval by authorised personnel. All facilities, stock and consumption figures are simulated.</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
